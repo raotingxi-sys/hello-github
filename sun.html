@@ -1,0 +1,1890 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0d7a6d" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1413" />
+<link rel="icon" href="data:," />
+<title>孙老师的工作台</title>
+<style>
+  :root{
+    --bg:#edf4f2; --surface:#ffffff; --surface2:#f2f7f5; --ink:#15302a; --muted:#6c8078;
+    --line:#e1ece8; --brand:#0d9488; --brand2:#0f766e; --brand-soft:#e0f2ef;
+    --gold:#b45309; --seal:#c2410c;
+    --gz:#0f766e; --gz-bg:#dcf2ec; --cu:#2563a8; --cu-bg:#e2edf9; --tu:#b45309; --tu-bg:#fbeed7;
+    --danger:#c2410c; --ok:#0f766e; --brand-btn:#0f766e; --brand-btn-hover:#0b5f57; --seal-btn:#c2410c;
+    --shadow:0 2px 6px rgba(13,84,74,.05),0 14px 30px -18px rgba(13,84,74,.22);
+    --radius:18px; --radius-sm:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1413; --surface:#16211f; --surface2:#1c2a27; --ink:#e7f2ee; --muted:#9db4ab;
+      --line:#263733; --brand:#14b8a6; --brand2:#2dd4bf; --brand-soft:#14332e;
+      --gold:#f0b269; --seal:#e0653a;
+      --gz:#4fd1b5; --gz-bg:#12332c; --cu:#8fb8e8; --cu-bg:#1d2c44; --tu:#f0b269; --tu-bg:#3a2a14;
+      --danger:#f0936d; --ok:#4fd1b5;
+      --shadow:0 2px 6px rgba(0,0,0,.3),0 14px 30px -18px rgba(0,0,0,.65);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .wrap{max-width:1080px;margin:-30px auto 0;padding:0 16px 44px;position:relative;z-index:2}
+
+  /* ---------- app header (case 2: teal band) ---------- */
+  header.hero{background:linear-gradient(128deg,#0a5f55 0%,#0d7a6d 58%,#0f766e 100%);
+    color:#fff;position:relative;overflow:hidden;border-radius:0 0 26px 26px}
+  header.hero .strings{position:absolute;inset:0;opacity:.14;pointer-events:none}
+  .hero-in{max-width:1080px;margin:0 auto;padding:20px 16px 52px;position:relative;
+    display:flex;gap:13px;align-items:center}
+  .seal{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:#fff;color:var(--seal);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Songti SC","STSong","SimSun",serif;font-size:25px;font-weight:700;
+    box-shadow:0 6px 16px -6px rgba(0,0,0,.35);transform:rotate(-2deg)}
+  .hero h1{margin:0;font-size:clamp(22px,5.4vw,29px);letter-spacing:.02em;font-weight:750;line-height:1.25}
+  .hero .sub{margin:3px 0 0;color:rgba(255,255,255,.82);font-size:13px}
+  .hero-chip{margin-left:auto;flex:0 0 auto;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:7px 14px;
+    font-size:13.5px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (max-width:420px){.hero-chip{display:none}}
+
+  /* ---------- bottom nav, mature app style ---------- */
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);
+    border-top:1px solid var(--line);display:flex;box-shadow:0 -8px 24px -18px rgba(13,84,74,.35);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  nav.tabs button{flex:1;background:none;border:0;padding:7px 2px 8px;min-height:62px;color:var(--muted);
+    font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px}
+  nav.tabs button .ic{display:flex;line-height:0;padding:4px 18px;border-radius:999px;transition:background .15s}
+  nav.tabs button .ic svg{width:23px;height:23px}
+  nav.tabs button.active{color:var(--brand2);font-weight:750}
+  nav.tabs button.active .ic{background:var(--brand-soft)}
+  @media (min-width:860px){
+    body{padding-bottom:40px}
+    .wrap{margin-top:0}
+    .hero-in{padding-bottom:26px}
+    header.hero{border-radius:0}
+    nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);
+      justify-content:center;gap:4px;padding:8px 16px;box-shadow:none}
+    nav.tabs button{flex:0 0 auto;flex-direction:row;gap:8px;min-height:44px;padding:9px 20px;
+      border-radius:999px;font-size:15px}
+    nav.tabs button .ic{padding:0}
+    nav.tabs button.active{background:var(--brand-soft)}
+    nav.tabs button.active .ic{background:transparent}
+    nav.tabs button .ic svg{width:19px;height:19px}
+  }
+
+  section.page{display:none;padding-top:40px}
+  section.page.active{display:block}
+  #page-today{padding-top:0}
+  @media (min-width:860px){section.page{padding-top:24px}#page-today{padding-top:20px}}
+  .page-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .page-head h2{margin:0;font-size:21px;font-weight:750}
+  .page-head .hint{color:var(--muted);font-size:13px}
+  .spacer{flex:1}
+  .section-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 2px 12px}
+  .section-head h2{margin:0;font-size:18px;font-weight:750}
+  .section-head .hint{color:var(--muted);font-size:13px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+    padding:9px 18px;border-radius:var(--radius-sm);border:1px solid var(--line);
+    background:var(--surface);font-size:15px;font-weight:650;text-decoration:none;
+    transition:background .15s,border-color .15s,color .15s}
+  .btn:active{transform:translateY(1px)}
+  @media (hover:hover){
+    .btn:hover{border-color:#bcd8d1}
+    .btn.primary:hover{background:var(--brand-btn-hover);border-color:var(--brand-btn-hover)}
+    .btn.ghost:hover{background:var(--surface2)}
+  }
+  .btn.primary{background:var(--brand-btn);border-color:var(--brand-btn);color:#fff;
+    box-shadow:0 8px 18px -10px rgba(13,148,136,.65)}
+  .btn.gold{background:#b45309;border-color:#b45309;color:#fff}
+  .btn.danger{color:var(--danger);border-color:transparent;background:transparent}
+  @media (hover:hover){.btn.danger:hover{background:#fdf0e9;border-color:transparent}}
+  @media (prefers-color-scheme:dark){.btn.danger:hover{background:#33211a}}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+  .btn.small{min-height:38px;padding:6px 13px;font-size:14px}
+  .btn:disabled{opacity:.45;cursor:default}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px}
+  .demo-banner{background:#fdf6e3;border:1px solid #ecd9a8;color:var(--ink);
+    border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:center;
+    flex-wrap:wrap;margin-bottom:14px;box-shadow:var(--shadow)}
+  @media (prefers-color-scheme:dark){.demo-banner{background:#2c2517;border-color:#4a3d22}}
+  .demo-banner p{margin:0;flex:1;min-width:220px;font-size:14px}
+
+  /* ---------- dashboard metrics + quick grid ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:760px){.metrics{grid-template-columns:repeat(4,1fr)}}
+  .metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;text-align:left;display:block;width:100%}
+  .metric .m-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;
+    justify-content:center;margin-bottom:11px}
+  .metric .m-ic svg{width:20px;height:20px}
+  .metric .m-ic.teal{background:var(--gz-bg);color:var(--gz)}
+  .metric .m-ic.blue{background:var(--cu-bg);color:var(--cu)}
+  .metric .m-ic.amber{background:var(--tu-bg);color:var(--tu)}
+  .metric .m-ic.coral{background:#fdeadd;color:var(--seal)}
+  @media (prefers-color-scheme:dark){.metric .m-ic.coral{background:#3a2418}}
+  .metric b{display:block;font-size:clamp(23px,5.6vw,29px);line-height:1.2;font-weight:800;
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .metric .m-label{display:block;font-size:13.5px;font-weight:650;margin-top:2px}
+  .metric .m-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;
+    font-variant-numeric:tabular-nums}
+  .quick-card{margin-top:12px;padding:8px 6px}
+  .quick-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .quick{background:none;border:0;padding:12px 2px 10px;display:flex;flex-direction:column;
+    align-items:center;gap:8px;font-size:13px;font-weight:600;border-radius:14px}
+  .quick:active{background:var(--surface2)}
+  .quick .q-ic{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+  .quick .q-ic svg{width:23px;height:23px}
+  .quick .q-ic.teal{background:var(--gz-bg);color:var(--gz)}
+  .quick .q-ic.blue{background:var(--cu-bg);color:var(--cu)}
+  .quick .q-ic.amber{background:var(--tu-bg);color:var(--tu)}
+  .quick .q-ic.coral{background:#fdeadd;color:var(--seal)}
+  @media (prefers-color-scheme:dark){.quick .q-ic.coral{background:#3a2418}}
+  .alert-strip{width:100%;margin-top:12px;border:1px solid #f0d9a8;background:#fdf6e3;color:var(--ink);
+    border-radius:14px;padding:12px 16px;font-size:14.5px;font-weight:600;text-align:left;
+    display:flex;gap:8px;align-items:center}
+  .alert-strip .go{margin-left:auto;color:var(--gold);white-space:nowrap}
+  @media (prefers-color-scheme:dark){.alert-strip{background:#2c2517;border-color:#4a3d22}}
+  .next-strip{margin-top:12px;background:var(--brand-soft);border:1px solid var(--line);
+    border-radius:14px;padding:12px 16px;font-size:14.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .next-strip b{color:var(--brand2)}
+  .next-strip .when{font-variant-numeric:tabular-nums;font-weight:750}
+
+  /* ---------- sign-in course list ---------- */
+  .course{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .course.done{opacity:.68}
+  .course.leave{opacity:.55}
+  .course .time{flex:0 0 74px;text-align:center;padding:10px 4px;border-radius:14px;
+    background:var(--surface2);align-self:flex-start}
+  .course.t-guzheng .time{background:var(--gz-bg);color:var(--gz)}
+  .course.t-culture .time{background:var(--cu-bg);color:var(--cu)}
+  .course.t-tutor .time{background:var(--tu-bg);color:var(--tu)}
+  .course .time b{display:block;font-size:16.5px;line-height:1.35;font-weight:800;
+    font-variant-numeric:tabular-nums}
+  .course .time span{font-size:12.5px;opacity:.8;font-variant-numeric:tabular-nums}
+  .course .body{flex:1;min-width:0}
+  .course .title{font-weight:700;font-size:16.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+  .course .who{font-weight:650;font-size:15px;margin-top:3px;overflow-wrap:anywhere}
+  .course .meta{color:var(--muted);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+  .course .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .course .actions .btn{min-height:42px;padding:7px 18px;font-size:14.5px;border-radius:999px}
+  .course .actions .btn.ghost{padding:7px 8px}
+  @media (max-width:560px){
+    .course{gap:11px;padding:13px}
+    .course .time{flex-basis:64px}
+    .course .actions .btn{padding:7px 14px}
+  }
+  .tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;
+    font-size:12.5px;font-weight:650;line-height:1.5}
+  .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .tag.t-guzheng{background:var(--gz-bg);color:var(--gz)}
+  .tag.t-culture{background:var(--cu-bg);color:var(--cu)}
+  .tag.t-tutor{background:var(--tu-bg);color:var(--tu)}
+  .tag.status-done{background:var(--gz-bg);color:var(--ok)}
+  .tag.status-leave{background:var(--surface2);color:var(--muted)}
+  .next-badge{background:var(--seal-btn);color:#fff;border-radius:999px;padding:2px 10px;
+    font-size:12.5px;font-weight:700;line-height:1.5}
+  .empty{text-align:center;padding:44px 20px;color:var(--muted)}
+  .empty .big{width:54px;height:54px;margin:0 auto 12px;border-radius:18px;
+    background:var(--brand-soft);color:var(--brand2);display:flex;align-items:center;justify-content:center}
+  .empty .big svg{width:26px;height:26px}
+  .empty p{margin:6px 0 16px;font-size:15px}
+
+  /* ---------- week timetable ---------- */
+  .week-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+  .day{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;box-shadow:var(--shadow)}
+  .day.today{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),var(--shadow)}
+  .day-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .day-head b{font-size:15.5px}
+  .day.today .day-head b{color:var(--brand2)}
+  .day-head span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+  .day .course{box-shadow:none;margin-bottom:10px;padding:12px;background:var(--surface2);
+    border-color:transparent;gap:11px;border-radius:14px}
+  .day .course .time{flex-basis:62px}
+  .day .course .time b{font-size:15px}
+  .day-empty{color:var(--muted);font-size:13.5px;padding:6px 2px 10px}
+
+  /* ---------- calendar export ---------- */
+  .cal-card{margin-bottom:16px;scroll-margin-top:76px}
+  #signinHead{scroll-margin-top:16px}
+  .cal-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .cal-head h3{margin:0;font-size:17px;font-weight:750}
+  .cal-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:560px}
+  .cal-remind{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:650;font-size:14.5px}
+  .cal-remind select{min-height:44px;border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:8px 10px;background:var(--surface2);font-size:15px}
+  .cal-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 14px}
+  .cal-actions .btn{flex-direction:column;gap:2px;min-height:62px;padding:10px 6px;border-radius:14px}
+  .cal-actions .btn span{font-size:12px;font-weight:400;opacity:.78}
+  .cal-steps{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px}
+  .cal-steps li{margin:4px 0}
+  @media (max-width:560px){.cal-remind{margin-left:0}}
+
+  /* ---------- students ---------- */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{min-height:40px;padding:7px 17px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);font-size:14.5px;font-weight:650;color:var(--muted);
+    transition:background .15s,color .15s,border-color .15s}
+  .chip.active{background:var(--brand-btn);color:#fff;border-color:var(--brand-btn)}
+  .search{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;
+    background:var(--surface);padding:10px 16px;margin-bottom:14px;font-size:16px;box-shadow:var(--shadow)}
+  .search:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(13,148,136,.16)}
+  .student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+  .student{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow)}
+  .student .top{display:flex;align-items:center;gap:12px}
+  .avatar{width:46px;height:46px;border-radius:15px;flex:0 0 auto;display:flex;align-items:center;
+    justify-content:center;font-size:18px;font-weight:750}
+  .avatar.t-guzheng{background:var(--gz-bg);color:var(--gz)}
+  .avatar.t-culture{background:var(--cu-bg);color:var(--cu)}
+  .avatar.t-tutor{background:var(--tu-bg);color:var(--tu)}
+  .student .name{font-weight:750;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+  .student .note{color:var(--muted);font-size:13.5px;overflow-wrap:anywhere}
+  .remain{display:flex;align-items:baseline;gap:7px;margin:16px 0 8px}
+  .remain b{font-size:30px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+  .remain.low b{color:var(--danger)}
+  .remain span{color:var(--muted);font-size:13px}
+  .bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+  .bar i.low{background:var(--danger)}
+  .student .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .student .actions .btn{border-radius:999px}
+
+  /* ---------- salary ---------- */
+  .salary-hero{background:linear-gradient(128deg,#0a5f55,#0d7a6d 60%,#0f766e);color:#fff;
+    border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .salary-hero .label{color:rgba(255,255,255,.85);font-size:13.5px;font-weight:600}
+  .salary-hero .amount{font-size:clamp(38px,9vw,50px);font-weight:800;line-height:1.2;
+    letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0}
+  .salary-hero .sub{color:rgba(255,255,255,.85);font-size:13.5px;font-variant-numeric:tabular-nums}
+  .breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-bottom:16px}
+  .bd{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow)}
+  .bd b{font-size:23px;display:block;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .bd span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+  .bd-bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+  .bd-bar i{display:block;height:100%;border-radius:99px}
+  .bd-bar i.t-guzheng{background:var(--gz)} .bd-bar i.t-culture{background:var(--cu)}
+  .bd-bar i.t-tutor{background:var(--tu)}
+  .rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+  .rate-item label{display:block;font-weight:700;margin-bottom:7px}
+  .rate-input{display:flex;align-items:center;gap:6px;color:var(--muted)}
+  .rate-input input{flex:1;min-height:50px;border:1px solid transparent;
+    border-radius:var(--radius-sm);padding:8px 12px;font-size:17px;background:var(--surface2);
+    width:100%;font-variant-numeric:tabular-nums}
+  .rate-input input:focus{outline:none;border-color:var(--brand);background:var(--surface);
+    box-shadow:0 0 0 3px rgba(13,148,136,.16)}
+  .record{display:flex;gap:14px;align-items:center;background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px}
+  .record .r-date{flex:0 0 52px;text-align:center;color:var(--muted);font-size:12.5px;
+    border-right:1px solid var(--line);padding-right:14px}
+  .record .r-date b{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+  .record .r-body{flex:1;min-width:0}
+  .record .r-title{font-weight:650;font-size:15.5px;overflow-wrap:anywhere}
+  .record .r-meta{color:var(--muted);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+  .record .r-amt{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  h3.section{font-size:17px;font-weight:750;margin:26px 0 12px}
+
+  /* ---------- settings ---------- */
+  .setting-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 0;
+    border-bottom:1px solid var(--line)}
+  .setting-row:first-child{padding-top:2px}
+  .setting-row:last-child{border-bottom:0;padding-bottom:2px}
+  .setting-row .txt{flex:1;min-width:220px}
+  .setting-row .txt b{display:block;font-size:15.5px;margin-bottom:2px}
+  .setting-row .txt span{color:var(--muted);font-size:13.5px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-bottom:16px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow)}
+  .step .n{width:28px;height:28px;border-radius:10px;background:var(--brand-soft);color:var(--brand2);
+    font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+  .step b{font-size:15.5px}
+  .step p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+
+  /* ---------- modal form / toast ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(8,32,28,.52);z-index:60;display:none;
+    align-items:flex-end;justify-content:center}
+  .overlay.open{display:flex}
+  .sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;
+    border-radius:24px 24px 0 0;padding:14px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sheet::before{content:"";display:block;width:42px;height:5px;border-radius:99px;
+    background:var(--line);margin:0 auto 16px}
+  @media (min-width:700px){
+    .overlay{align-items:center;padding:20px}
+    .sheet{border-radius:22px;padding-top:24px}
+    .sheet::before{display:none}
+  }
+  .sheet h3{margin:0 0 4px;font-size:20px;font-weight:750}
+  .sheet .sheet-sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-weight:650;margin-bottom:7px;font-size:14.5px}
+  .field input,.field select,.field textarea{width:100%;min-height:52px;border:1px solid transparent;
+    border-radius:14px;padding:10px 15px;font-size:16px;background:var(--surface2)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;background:var(--surface);
+    border-color:var(--brand);box-shadow:0 0 0 3px rgba(13,148,136,.16)}
+  .field textarea{min-height:64px;resize:vertical}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .type-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .type-pick button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);
+    background:var(--surface);font-weight:700;font-size:15.5px;color:var(--muted);
+    transition:background .15s,border-color .15s,color .15s}
+  .type-pick button.sel-guzheng{border-color:var(--gz);background:var(--gz-bg);color:var(--gz)}
+  .type-pick button.sel-culture{border-color:var(--cu);background:var(--cu-bg);color:var(--cu)}
+  .type-pick button.sel-tutor{border-color:var(--tu);background:var(--tu-bg);color:var(--tu)}
+  .switch-row{display:flex;align-items:center;gap:12px;min-height:56px;border:1px solid var(--line);
+    border-radius:14px;padding:11px 14px;cursor:pointer;background:var(--surface2)}
+  .switch-row input{width:24px;height:24px;accent-color:var(--brand);flex:0 0 auto}
+  .switch-row .txt{flex:1}
+  .switch-row .txt b{display:block;font-size:15px}
+  .switch-row .txt span{color:var(--muted);font-size:13px}
+  .sheet-actions{display:flex;gap:10px;margin-top:22px}
+  .sheet-actions .btn{flex:1;min-height:54px;font-size:16px;border-radius:14px}
+  .form-error{display:none;background:#fdf0e9;color:#8c3a20;border-radius:14px;
+    padding:12px 14px;margin-bottom:14px;font-size:14.5px}
+  @media (prefers-color-scheme:dark){.form-error{background:#3d201b;color:#f0b3a8}}
+  .form-error.show{display:block}
+  #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);
+    bottom:calc(102px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:#0b4f46;color:#fff;padding:13px 22px;border-radius:14px;font-size:15px;font-weight:650;
+    z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (min-width:860px){#toast{bottom:32px}}
+  body.sheet-open{overflow:hidden}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="strings" viewBox="0 0 1080 220" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#ffffff" stroke-width="1">
+      <path d="M0 30 Q 540 58 1080 26" fill="none" opacity=".55"/>
+      <path d="M0 62 Q 540 92 1080 58" fill="none" opacity=".45"/>
+      <path d="M0 96 Q 540 128 1080 92" fill="none" opacity=".38"/>
+      <path d="M0 132 Q 540 164 1080 128" fill="none" opacity=".3"/>
+      <path d="M0 170 Q 540 200 1080 166" fill="none" opacity=".22"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="820" cy="40" r="4"/><circle cx="872" cy="72" r="4"/><circle cx="760" cy="108" r="4"/>
+      <circle cx="910" cy="140" r="4"/><circle cx="700" cy="150" r="3.5"/>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <div class="seal" aria-hidden="true">孙</div>
+    <div>
+      <h1>孙老师的工作台</h1>
+      <p class="sub" id="heroDate">古筝 · 文化课 · 课后辅导</p>
+    </div>
+    <div class="hero-chip" id="hsToday">今日 — 节课</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="主导航">
+  <button data-tab="today" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>今日</button>
+  <button data-tab="week"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v11M15 10v11M8 3v4M16 3v4"/></svg></span>排课</button>
+  <button data-tab="students"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.2 6-5.2s6 1.9 6 5.2"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.2c2 .7 3.2 2.3 3.2 4.8"/></svg></span>学生</button>
+  <button data-tab="salary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span>工资</button>
+  <button data-tab="settings"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>设置</button>
+</nav>
+
+<div class="wrap">
+  <div id="demoBanner" class="demo-banner" style="display:none">
+    <p><b>现在是演示数据</b>，可以随便点一点试试。正式使用时，一键清空，再录入自己的学生和课程。建议先用 Safari 打开并添加到主屏幕，之后固定从桌面图标进入，数据更稳。</p>
+    <button class="btn gold" id="clearDemoBtn">清空演示，开始使用</button>
+  </div>
+
+  <!-- 今日 -->
+  <section class="page active" id="page-today">
+    <div class="metrics">
+      <button class="metric" data-quick="signin">
+        <span class="m-ic teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4.5"/></svg></span>
+        <b id="dToday">0 节</b><span class="m-label">今日课程</span><span class="m-sub" id="dTodaySub"></span>
+      </button>
+      <button class="metric" data-quick="salary">
+        <span class="m-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <b id="dMonthLessons">0</b><span class="m-label">本月已上课时</span><span class="m-sub" id="dMonthLessonsSub"></span>
+      </button>
+      <button class="metric" data-quick="salary">
+        <span class="m-ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <b id="dMonthPay">¥0</b><span class="m-label">本月已记工资</span><span class="m-sub">点开看明细 ›</span>
+      </button>
+      <button class="metric" data-quick="students">
+        <span class="m-ic coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.2 6-5.2s6 1.9 6 5.2"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.2c2 .7 3.2 2.3 3.2 4.8"/></svg></span>
+        <b id="dStudents">0 位</b><span class="m-label">学生 / 班级</span><span class="m-sub" id="dStudentsSub"></span>
+      </button>
+    </div>
+
+    <div class="card quick-card">
+      <div class="quick-grid">
+        <button class="quick" data-quick="add-course"><span class="q-ic teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v6M9 16h6"/></svg></span>排一节课</button>
+        <button class="quick" data-quick="week"><span class="q-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v11M15 10v11M8 3v4M16 3v4"/></svg></span>一周排课</button>
+        <button class="quick" data-quick="add-student"><span class="q-ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c0-3.3 2.7-5.2 6-5.2 1.6 0 3 .4 4.1 1.3M18 14v6M15 17h6"/></svg></span>添加学生</button>
+        <button class="quick" data-quick="calendar"><span class="q-ic coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v4M10.2 15.2 12 17l1.8-1.8"/></svg></span>同步日历</button>
+      </div>
+    </div>
+
+    <button class="alert-strip" id="lowAlert" data-quick="students" style="display:none"></button>
+    <div class="next-strip" id="nextStrip" style="display:none"></div>
+
+    <div class="section-head" id="signinHead">
+      <h2 id="todayTitle">今日签到</h2>
+      <span class="hint" id="todayHint"></span>
+      <div class="spacer"></div>
+      <button class="btn primary" id="addCourseToday">＋ 排一节课</button>
+    </div>
+    <div id="todayList"></div>
+  </section>
+
+  <!-- 排课 -->
+  <section class="page" id="page-week">
+    <div class="page-head">
+      <h2>一周排课</h2>
+      <span class="hint" id="weekRange"></span>
+      <div class="spacer"></div>
+      <div class="week-nav">
+        <button class="btn small" id="weekPrev">‹ 上一周</button>
+        <button class="btn small" id="weekNow">回到本周</button>
+        <button class="btn small" id="weekNext">下一周 ›</button>
+        <button class="btn primary" id="addCourseWeek">＋ 排一节课</button>
+      </div>
+    </div>
+    <div class="card cal-card" id="calCard">
+      <div class="cal-head">
+        <div>
+          <h3>同步到手机日历</h3>
+          <p>排好课后点下面按钮，生成日历文件导入苹果手机自带日历，每节课到点自动提醒，不用一直打开工作台。请假和已上完的课不会导出。</p>
+        </div>
+        <label class="cal-remind">提前提醒
+          <select id="calReminder" aria-label="提前多久提醒">
+            <option value="0">不提醒</option>
+            <option value="15">15 分钟</option>
+            <option value="30" selected>30 分钟</option>
+            <option value="60">1 小时</option>
+          </select>
+        </label>
+      </div>
+      <div class="cal-actions">
+        <button class="btn" data-cal-range="7">未来一周<span id="calCount7"></span></button>
+        <button class="btn primary" data-cal-range="28">未来四周<span id="calCount28"></span></button>
+        <button class="btn" data-cal-range="all">全部课程<span id="calCountAll"></span></button>
+      </div>
+      <ol class="cal-steps">
+        <li>点上面的按钮，下载日历文件（.ics）。如果是在微信里打开、点了没反应，点右上角「…」选「在 Safari 中打开」再导出；注意微信和 Safari 里的数据不互通，正式录课前最好就固定用 Safari 或桌面图标进入。</li>
+        <li>在苹果手机上点开下载好的文件，选「添加全部」，课程就进自带日历了。</li>
+        <li>之后改了课或请假，重新导出一次即可；同一批课重复导入会多出一份，导入前先在日历里删掉旧的那批。</li>
+      </ol>
+    </div>
+    <div class="week-grid" id="weekGrid"></div>
+  </section>
+
+  <!-- 学生 -->
+  <section class="page" id="page-students">
+    <div class="page-head">
+      <h2>学生与班级</h2>
+      <span class="hint" id="studentHint"></span>
+      <div class="spacer"></div>
+      <button class="btn primary" id="addStudentBtn">＋ 添加学生</button>
+    </div>
+    <input class="search" id="studentSearch" type="search" placeholder="搜索学生姓名或备注…" aria-label="搜索学生" />
+    <div class="chips" id="studentChips">
+      <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="guzheng" aria-pressed="false">古筝</button>
+      <button class="chip" data-filter="culture" aria-pressed="false">文化课</button>
+      <button class="chip" data-filter="tutor" aria-pressed="false">课后辅导</button>
+    </div>
+    <div class="student-grid" id="studentGrid"></div>
+  </section>
+
+  <!-- 工资 -->
+  <section class="page" id="page-salary">
+    <div class="page-head">
+      <h2>工资计费</h2>
+      <div class="spacer"></div>
+      <div class="week-nav">
+        <button class="btn small" id="monthPrev">‹ 上月</button>
+        <button class="btn small" id="monthNow">本月</button>
+        <button class="btn small" id="monthNext">下月 ›</button>
+      </div>
+    </div>
+    <div class="salary-hero">
+      <div class="label" id="salaryMonthLabel">本月已记工资</div>
+      <div class="amount" id="salaryTotal">¥0</div>
+      <div class="sub" id="salarySub"></div>
+    </div>
+    <div class="breakdown" id="salaryBreakdown"></div>
+
+    <h3 class="section">课时费设置（每课时）</h3>
+    <div class="card">
+      <div class="rate-grid" id="rateGrid"></div>
+      <p style="color:var(--muted);font-size:14px;margin:14px 0 0">改完点「保存课时费」。已经记下的工资不会跟着变，只影响之后新记的课。</p>
+      <div style="margin-top:14px"><button class="btn primary" id="saveRatesBtn">保存课时费</button></div>
+    </div>
+
+    <h3 class="section">工资明细</h3>
+    <div style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="copySalaryBtn">复制本月明细</button>
+      <button class="btn" id="downloadSalaryBtn">下载明细（文本）</button>
+    </div>
+    <div id="recordList"></div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="page" id="page-settings">
+    <div class="page-head"><h2>设置与数据</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>先加学生</b><p>在「学生」里录入姓名、课程类型和剩余课时。</p></div>
+      <div class="step"><div class="n">2</div><b>再排课</b><p>在「排课」里添加课程，固定课打开「每周重复」，时间撞了会自动提醒。</p></div>
+      <div class="step"><div class="n">3</div><b>上完点一下</b><p>在「今日」点「已上课」，自动扣学生课时、记一笔工资，月底在「工资」看总数。</p></div>
+    </div>
+    <div class="card">
+      <div class="setting-row">
+        <div class="txt"><b>同步到手机日历</b><span>在「排课」页点「未来一周 / 未来四周 / 全部课程」，下载日历文件后在苹果手机上点开，选「添加全部」，每节课默认提前 30 分钟在自带日历里提醒。</span></div>
+        <button class="btn" id="goCalBtn">去导出</button>
+      </div>
+      <div class="setting-row">
+        <div class="txt"><b>添加到手机主屏幕</b><span>用 Safari 打开本页 → 点底部「分享」按钮（方框带向上箭头）→「添加到主屏幕」→「添加」，桌面上就会出现图标，像 App 一样点开。注意：如果平时在微信里用，数据存在微信里、和 Safari 不互通，换到 Safari 前先在下面「导出备份」，再用 Safari 打开并「导入备份」，之后固定从桌面图标进入。</span></div>
+      </div>
+      <div class="setting-row">
+        <div class="txt"><b>数据保存在这台手机上</b><span>排课、学生、工资都存在手机浏览器里，不用注册账号。请固定用同一个入口打开（例如一直在微信里打开，就不要换到 Safari，两个地方的数据不互通）。换手机或清理浏览器数据前，请先导出备份。</span></div>
+      </div>
+      <div class="setting-row">
+        <div class="txt"><b>导出备份</b><span>把全部数据保存成一个文件，换手机时再导入。在微信里下载没反应时，用「复制备份」把备份文本复制出来保存。</span></div>
+        <button class="btn" id="exportBtn">导出备份</button>
+        <button class="btn" id="copyBackupBtn">复制备份</button>
+      </div>
+      <div class="setting-row">
+        <div class="txt"><b>导入备份</b><span>选择之前导出的备份文件，会覆盖当前数据。也可以用「粘贴导入」粘贴之前复制的备份文本。</span></div>
+        <button class="btn" id="importBtn">导入备份</button>
+        <button class="btn" id="pasteImportBtn">粘贴导入</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+      <div class="setting-row" id="clearDemoRow">
+        <div class="txt"><b>清空演示数据</b><span>删掉演示的学生、课程和工资记录，课时费保留，从零开始录入自己的。</span></div>
+        <button class="btn danger" id="clearDemoBtn2">清空演示数据</button>
+      </div>
+      <div class="setting-row">
+        <div class="txt"><b>恢复演示数据</b><span>重新载入演示数据看看效果，会覆盖当前数据，请先导出备份。</span></div>
+        <button class="btn" id="restoreDemoBtn">恢复演示</button>
+      </div>
+      <div class="setting-row">
+        <div class="txt"><b>清空全部数据</b><span>学生、课程、工资记录全部删除，不能恢复。</span></div>
+        <button class="btn danger" id="wipeBtn">全部清空</button>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin:26px 0 0">孙老师的工作台 · 愿每一节课都被好好记住</p>
+  </section>
+</div>
+
+<!-- 弹窗 -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var TYPES = {
+  guzheng:{name:"古筝"},
+  culture:{name:"文化课"},
+  tutor:{name:"课后辅导"}
+};
+var WEEK_NAMES = ["周一","周二","周三","周四","周五","周六","周日"];
+var STORE_KEY = "sun-teacher-workbench-v1";
+/* 「已清空演示」的标记单独保存，不随备份导入被覆盖：
+   清空过一次后，清空按钮在所有页面永久消失，刷新、导入旧备份
+   都不会回来；只有主动「恢复演示数据」才解除这个标记。 */
+var DEMO_CLEARED_KEY = "sun-teacher-workbench-demo-cleared-v1";
+var demoClearedMem = false;
+function demoCleared(){
+  if(demoClearedMem)return true;
+  try{return localStorage.getItem(DEMO_CLEARED_KEY)==="1";}catch(e){return false;}
+}
+function setDemoCleared(on){
+  demoClearedMem=!!on;
+  try{
+    if(on)localStorage.setItem(DEMO_CLEARED_KEY,"1");
+    else localStorage.removeItem(DEMO_CLEARED_KEY);
+    return true;
+  }catch(e){return false;}
+}
+
+/* ---------- date helpers ---------- */
+function pad(n){return (n<10?"0":"")+n;}
+function toStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function parseStr(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function todayStr(){return toStr(new Date());}
+function addDaysStr(s,n){var d=parseStr(s);d.setDate(d.getDate()+n);return toStr(d);}
+function weekdayOf(s){var w=parseStr(s).getDay();return w===0?7:w;} // 1=周一 … 7=周日
+function mondayOf(s){return addDaysStr(s,-(weekdayOf(s)-1));}
+function fmtMD(s){var d=parseStr(s);return (d.getMonth()+1)+"月"+d.getDate()+"日";}
+function fmtFull(s){var d=parseStr(s);return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 "+WEEK_NAMES[weekdayOf(s)-1];}
+function monthKey(s){return s.slice(0,7);}
+function money(n){var v=Math.round(n*100)/100;
+  return "¥"+(v%1===0?v.toLocaleString("zh-CN")
+    :v.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}));}
+function uid(){return "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(n){var v=parseFloat(n);return isNaN(v)?0:v;}
+function round2(n){return Math.round(n*100)/100;}
+function trimNum(n){return round2(n).toString();}
+
+
+/* ---------- data validation (load & import) ---------- */
+function validDateStr(v){
+  if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+  var y=+v.slice(0,4);
+  if(y<2000||y>2100)return false;
+  var d=parseStr(v);return toStr(d)===v;
+}
+function normTime(v){
+  if(typeof v!=="string")return null;
+  var m=v.match(/^(\d{1,2}):(\d{2})$/);if(!m)return null;
+  var h=+m[1],mi=+m[2];
+  if(h>23||mi>59)return null;
+  return pad(h)+":"+pad(mi);
+}
+function str(v){return typeof v==="string"?v:"";}
+function sanitizeState(raw){
+  if(!raw||typeof raw!=="object")return null;
+  if(!Array.isArray(raw.students)||!Array.isArray(raw.courses)||!Array.isArray(raw.records))return null;
+  if(!raw.rates||typeof raw.rates!=="object")return null;
+  var defaults={guzheng:120,culture:80,tutor:60},rates={};
+  Object.keys(TYPES).forEach(function(k){
+    var v=parseFloat(raw.rates[k]);
+    rates[k]=(isFinite(v)&&v>=0)?Math.min(100000,round2(v)):defaults[k];
+  });
+  var seen={},students=[];
+  raw.students.forEach(function(x){
+    if(!x||typeof x!=="object"||!TYPES[x.type]||!str(x.name).trim())return;
+    var id=str(x.id)||uid();if(seen[id])id=uid();seen[id]=1;
+    var rem=parseFloat(x.remaining),tot=parseFloat(x.total);
+    /* 剩余课时允许为负：课时不够时记课会扣成负数表示欠课时，
+       刷新或导入后不能被抹成 0。 */
+    rem=isFinite(rem)?Math.max(-10000,Math.min(100000,round2(rem))):0;
+    tot=isFinite(tot)?Math.max(0,Math.min(100000,round2(tot))):Math.max(0,rem);
+    if(rem>tot)tot=rem;
+    students.push({id:id,name:str(x.name).trim(),type:x.type,remaining:rem,total:tot,note:str(x.note).trim()});
+  });
+  var studentIds={};students.forEach(function(x){studentIds[x.id]=1;});
+  seen={};var courses=[];
+  raw.courses.forEach(function(x){
+    if(!x||typeof x!=="object"||!TYPES[x.type]||!validDateStr(x.date))return;
+    var st=normTime(x.start),en=normTime(x.end);
+    if(!st||!en||en<=st)return;
+    var id=str(x.id)||uid();if(seen[id])id=uid();seen[id]=1;
+    var lessons=parseFloat(x.lessons);
+    lessons=(isFinite(lessons)&&lessons>0)?Math.min(12,round2(lessons)):1;
+    var sid=str(x.studentId);
+    if(sid&&!studentIds[sid])sid="";
+    courses.push({id:id,title:str(x.title).trim()||TYPES[x.type].name,type:x.type,studentId:sid,
+      className:str(x.className).trim(),date:x.date,start:st,end:en,room:str(x.room).trim(),
+      lessons:lessons,repeat:x.repeat===true,note:str(x.note).trim()});
+  });
+  seen={};var records=[];
+  raw.records.forEach(function(x){
+    if(!x||typeof x!=="object"||!TYPES[x.type]||!validDateStr(x.date))return;
+    if(x.status!=="done"&&x.status!=="leave")return;
+    var id=str(x.id)||uid();if(seen[id])id=uid();seen[id]=1;
+    var lessons=parseFloat(x.lessons),amount=parseFloat(x.amount);
+    records.push({id:id,courseId:str(x.courseId),date:x.date,
+      title:str(x.title).trim()||TYPES[x.type].name,type:x.type,studentId:str(x.studentId),
+      studentName:str(x.studentName).trim(),
+      lessons:(isFinite(lessons)&&lessons>0)?Math.min(12,round2(lessons)):1,
+      amount:(x.status==="done"&&isFinite(amount)&&amount>=0)?Math.min(10000000,round2(amount)):0,
+      status:x.status});
+  });
+  return {rates:rates,students:students,courses:courses,records:records,demo:raw.demo===true};
+}
+
+/* ---------- state ---------- */
+var state = null;
+var weekOffset = 0;
+var salaryMonth = monthKey(todayStr());
+var studentFilter = "all";
+
+var saveFailed=false;
+var corruptRecovered=false;
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));saveFailed=false;return true;}catch(e){saveFailed=true;return false;}}
+function load(){
+  var raw=null;
+  try{raw=localStorage.getItem(STORE_KEY);}catch(e){}
+  if(!raw)return null;
+  try{
+    var parsed=JSON.parse(raw);
+    var s=sanitizeState(parsed);
+    if(s){
+      var dropped=(parsed.students.length-s.students.length)+
+        (parsed.courses.length-s.courses.length)+(parsed.records.length-s.records.length);
+      if(dropped>0)preserveCorrupt(raw);
+      return s;
+    }
+  }catch(e){}
+  /* 原数据读不出来时先把原文另存一份再初始化，绝不直接覆盖销毁 */
+  preserveCorrupt(raw);
+  return null;
+}
+function preserveCorrupt(raw){
+  corruptRecovered=true;
+  try{localStorage.setItem(STORE_KEY+"-corrupt-backup",raw);}catch(e){}
+}
+
+function seedDemo(){
+  var monday = mondayOf(todayStr());
+  var start = addDaysStr(monday,-21);
+  var rates = {guzheng:120,culture:80,tutor:60};
+  var students = [
+    {id:"s1",name:"李小雨",type:"guzheng",remaining:9,total:20,note:"古筝三级备考"},
+    {id:"s2",name:"王子涵",type:"guzheng",remaining:14,total:20,note:"一对一"},
+    {id:"s3",name:"张一诺",type:"culture",remaining:6,total:16,note:"语文 + 数学"},
+    {id:"s4",name:"刘思远",type:"tutor",remaining:11,total:20,note:"课后作业辅导"},
+    {id:"s5",name:"陈可欣",type:"guzheng",remaining:3,total:12,note:"课时快用完了，记得提醒续课"},
+    {id:"s6",name:"古筝小班（4人）",type:"guzheng",remaining:8,total:12,note:"周六班课"}
+  ];
+  var courses = [];
+  function addCourse(weekday,startT,endT,type,studentId,title,room,lessons){
+    var date = addDaysStr(start,weekday-1);
+    // avoid overlap with an existing course on that weekday
+    for(var i=0;i<courses.length;i++){
+      var c=courses[i];
+      if(weekdayOf(c.date)===weekday && startT<c.end && c.start<endT) return;
+    }
+    courses.push({id:uid()+courses.length,title:title,type:type,studentId:studentId,
+      className:"",date:date,start:startT,end:endT,room:room,lessons:lessons,repeat:true,note:""});
+  }
+  addCourse(1,"16:30","17:30","guzheng","s1","古筝一对一","琴房1",1);
+  addCourse(2,"17:00","18:00","culture","s3","文化课辅导","教室2",1);
+  addCourse(3,"16:30","17:30","guzheng","s2","古筝一对一","琴房1",1);
+  addCourse(4,"18:30","19:30","tutor","s4","课后辅导","教室2",1);
+  addCourse(5,"16:30","17:30","guzheng","s5","古筝一对一","琴房2",1);
+  addCourse(6,"09:00","10:30","guzheng","s6","古筝小班课","琴房1",1.5);
+  addCourse(6,"10:45","11:45","culture","s3","文化课辅导","教室2",1);
+  addCourse(7,"10:00","11:00","tutor","s4","课后辅导","教室2",1);
+  // make sure today always has classes to try
+  var tw = weekdayOf(todayStr());
+  addCourse(tw,"13:30","14:30","culture","s3","文化课辅导","教室2",1);
+  addCourse(tw,"15:00","16:00","guzheng","s2","古筝一对一","琴房1",1);
+
+  var records = [];
+  var nameOf = {};
+  students.forEach(function(s){nameOf[s.id]=s.name;});
+  for(var d=28;d>=1;d--){
+    var date = addDaysStr(todayStr(),-d);
+    courses.forEach(function(c,idx){
+      if(weekdayOf(c.date)!==weekdayOf(date)||date<c.date)return;
+      if((d+idx)%7===3){ // occasional leave
+        records.push({id:uid()+records.length,courseId:c.id,date:date,title:c.title,type:c.type,
+          studentId:c.studentId,studentName:nameOf[c.studentId]||"",lessons:c.lessons,amount:0,status:"leave"});
+      }else{
+        records.push({id:uid()+records.length,courseId:c.id,date:date,title:c.title,type:c.type,
+          studentId:c.studentId,studentName:nameOf[c.studentId]||"",lessons:c.lessons,
+          amount:rates[c.type]*c.lessons,status:"done"});
+      }
+    });
+  }
+  /* 让演示数据对得上账：总课时 = 剩余课时 + 已上记录扣掉的课时 */
+  students.forEach(function(s){
+    var used=records.reduce(function(sum,r){
+      return sum+(r.studentId===s.id&&r.status==="done"?r.lessons:0);
+    },0);
+    s.total=round2(s.remaining+used);
+  });
+  return {rates:rates,students:students,courses:courses,records:records,demo:true};
+}
+
+state = load();
+if(state&&!state.demo){
+  /* 已经是正式数据（清空过演示或导入过正式备份）：补上永久标记，
+     之后再导入旧的演示备份，清空按钮也不会回来 */
+  setDemoCleared(true);
+}
+if(state&&state.demo&&demoCleared()){
+  /* 清空过演示后导入了演示备份：数据照常导入，但演示标记不恢复 */
+  state.demo=false;save();
+}
+if(!state){
+  state = demoCleared()
+    ? {rates:{guzheng:120,culture:80,tutor:60},students:[],courses:[],records:[],demo:false}
+    : seedDemo();
+  save();
+}
+try{
+  if(navigator.storage&&navigator.storage.persist)
+    navigator.storage.persist().then(function(){},function(){});
+}catch(e){}
+
+/* ---------- domain helpers ---------- */
+function studentById(id){for(var i=0;i<state.students.length;i++)if(state.students[i].id===id)return state.students[i];return null;}
+function courseDisplayName(c){
+  var s = c.studentId?studentById(c.studentId):null;
+  if(s)return s.name;
+  return c.className||"未指定学生";
+}
+function appliesOn(c,date){
+  if(c.repeat)return weekdayOf(c.date)===weekdayOf(date)&&date>=c.date;
+  return c.date===date;
+}
+function coursesOn(date){
+  return state.courses.filter(function(c){return appliesOn(c,date);})
+    .sort(function(a,b){return a.start<b.start?-1:a.start>b.start?1:0;});
+}
+function recordFor(courseId,date){
+  for(var i=0;i<state.records.length;i++){
+    var r=state.records[i];
+    if(r.courseId===courseId&&r.date===date)return r;
+  }
+  return null;
+}
+function monthRecords(mk){
+  return state.records.filter(function(r){return monthKey(r.date)===mk;})
+    .sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1);});
+}
+function salaryOf(mk){
+  return monthRecords(mk).reduce(function(sum,r){return sum+(r.status==="done"?r.amount:0);},0);
+}
+
+/* ---------- toast & modal ---------- */
+var toastTimer=null;
+function toast(msg,duration){
+  if(saveFailed&&msg.indexOf("未能存到手机")<0)msg+=" 未能存到手机，请到「设置」导出备份";
+  var t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},duration||2600);
+}
+var overlay=document.getElementById("overlay"), sheet=document.getElementById("sheet");
+var pendingConfirm=null;
+var lastSheetCloseAt=0;
+function openSheet(html){
+  sheet.innerHTML=html;overlay.classList.add("open");document.body.classList.add("sheet-open");sheet.scrollTop=0;
+  var h=sheet.querySelector("h3");
+  overlay.setAttribute("aria-label",h?h.textContent:"弹窗");
+  sheet.setAttribute("tabindex","-1");
+  try{sheet.focus({preventScroll:true});}catch(e){}
+}
+function closeSheet(){
+  if(overlay.classList.contains("open"))lastSheetCloseAt=Date.now();
+  overlay.classList.remove("open");document.body.classList.remove("sheet-open");sheet.innerHTML="";
+  if(pendingConfirm){var r=pendingConfirm;pendingConfirm=null;r(false);}
+}
+overlay.addEventListener("click",function(e){if(e.target===overlay)closeSheet();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.classList.contains("open"))closeSheet();});
+
+function confirmDialog(title,body,okText,danger){
+  return new Promise(function(resolve){
+    pendingConfirm=resolve;
+    openSheet(
+      '<h3>'+esc(title)+'</h3><p class="sheet-sub" style="font-size:16px;color:var(--ink)">'+body+'</p>'+
+      '<div class="sheet-actions"><button class="btn" id="cfCancel">取消</button>'+
+      '<button class="btn '+(danger?"danger":"primary")+'" id="cfOk">'+esc(okText||"确定")+'</button></div>');
+    document.getElementById("cfCancel").onclick=function(){pendingConfirm=null;closeSheet();resolve(false);};
+    document.getElementById("cfOk").onclick=function(){pendingConfirm=null;closeSheet();resolve(true);};
+  });
+}
+
+/* ---------- rendering ---------- */
+function courseCard(c,date,isToday){
+  var rec = recordFor(c.id,date);
+  var now = new Date();
+  var nowHM = pad(now.getHours())+":"+pad(now.getMinutes());
+  var isNow = isToday && !rec && c.start<=nowHM && nowHM<c.end;
+  var isNext = isToday && !rec && c.start>nowHM && coursesOn(date).filter(function(x){
+    return !recordFor(x.id,date)&&x.start>nowHM;})[0]===c;
+  var statusTag = "";
+  if(rec&&rec.status==="done")statusTag='<span class="tag status-done">✓ 已上课 · 已记 '+money(rec.amount)+'</span>';
+  if(rec&&rec.status==="leave")statusTag='<span class="tag status-leave">请假 / 取消</span>';
+  var meta = [];
+  if(c.room)meta.push(c.room);
+  meta.push(trimNum(c.lessons)+" 课时");
+  if(c.repeat)meta.push("每周"+WEEK_NAMES[weekdayOf(c.date)-1]);
+  if(c.note)meta.push(c.note);
+
+  var actions="";
+  if(!rec){
+    actions='<button class="btn primary" data-act="done" data-id="'+esc(c.id)+'" data-date="'+date+'">✓ 已上课</button>'+
+      '<button class="btn" data-act="leave" data-id="'+esc(c.id)+'" data-date="'+date+'">请假</button>';
+  }else{
+    actions='<button class="btn" data-act="undo" data-id="'+esc(c.id)+'" data-date="'+date+'">撤销记录</button>';
+  }
+  actions+='<button class="btn ghost" data-act="edit-course" data-id="'+esc(c.id)+'">编辑</button>'+
+           '<button class="btn ghost" data-act="del-course" data-id="'+esc(c.id)+'">删除</button>';
+
+  return '<article class="course t-'+c.type+(rec?(rec.status==="done"?" done":" leave"):"")+'">'+
+    '<div class="time"><b>'+esc(c.start)+'</b><span>'+esc(c.end)+'</span></div>'+
+    '<div class="body"><div class="title">'+esc(c.title||TYPES[c.type].name)+
+      '<span class="tag t-'+c.type+'">'+TYPES[c.type].name+'</span>'+
+      (isNow?'<span class="next-badge">进行中</span>':"")+(isNext?'<span class="next-badge">下一节</span>':"")+statusTag+'</div>'+
+    '<div class="who">'+esc(courseDisplayName(c))+'</div>'+
+    '<div class="meta">'+esc(meta.join(" · "))+'</div>'+
+    '<div class="actions">'+actions+'</div></div></article>';
+}
+
+function renderHeader(){
+  var t=todayStr();
+  document.getElementById("heroDate").textContent=fmtFull(t)+" · 古筝 / 文化课 / 课后辅导";
+  document.getElementById("hsToday").textContent="今日 "+coursesOn(t).length+" 节课";
+  document.getElementById("demoBanner").style.display=state.demo?"flex":"none";
+  document.getElementById("clearDemoRow").style.display=state.demo?"flex":"none";
+}
+
+function renderToday(){
+  var t=todayStr(), list=coursesOn(t);
+  document.getElementById("todayHint").textContent=fmtFull(t);
+  var done=list.filter(function(c){var r=recordFor(c.id,t);return r&&r.status==="done";}).length;
+  var leave=list.filter(function(c){var r=recordFor(c.id,t);return r&&r.status==="leave";}).length;
+  var pay=list.reduce(function(s,c){
+    var r=recordFor(c.id,t);
+    if(r)return s+(r.status==="done"?r.amount:0);
+    return s+state.rates[c.type]*c.lessons;
+  },0);
+  var mk=monthKey(t);
+  var monthDone=monthRecords(mk).filter(function(r){return r.status==="done";});
+  var monthLessons=monthDone.reduce(function(s,r){return s+r.lessons;},0);
+  var low=state.students.filter(function(x){return x.remaining<=3;}).length;
+  document.getElementById("dToday").textContent=list.length+" 节";
+  document.getElementById("dTodaySub").textContent=list.length?
+    ("已上 "+done+" 节"+(leave?" · 请假 "+leave:"")+" · 今日预计 "+money(pay)):"今天没有排课";
+  document.getElementById("dMonthLessons").textContent=trimNum(monthLessons)+" 课时";
+  document.getElementById("dMonthLessonsSub").textContent="已上 "+monthDone.length+" 节课";
+  document.getElementById("dMonthPay").textContent=money(salaryOf(mk));
+  document.getElementById("dStudents").textContent=state.students.length+" 位";
+  document.getElementById("dStudentsSub").textContent=low?low+" 位课时快用完了":"课时都充足";
+  var alertBox=document.getElementById("lowAlert");
+  if(low){
+    alertBox.style.display="flex";
+    alertBox.innerHTML="<span>有 "+low+" 位学生剩余课时 ≤ 3，记得提醒续课</span><span class=\"go\">去看看 ›</span>";
+  }else alertBox.style.display="none";
+  var now=new Date(), nowHM=pad(now.getHours())+":"+pad(now.getMinutes());
+  var upcoming=list.filter(function(c){return !recordFor(c.id,t)&&c.end>nowHM;});
+  var strip=document.getElementById("nextStrip");
+  if(upcoming.length){
+    var nx=upcoming[0], ongoing=nx.start<=nowHM;
+    strip.style.display="flex";
+    strip.innerHTML="<b>"+(ongoing?"正在上课":"下一节")+"</b><span class=\"when\">"+
+      esc(nx.start)+"–"+esc(nx.end)+"</span><span>"+esc(nx.title||TYPES[nx.type].name)+" · "+
+      esc(courseDisplayName(nx))+(nx.room?" · "+esc(nx.room):"")+"</span>";
+  }else if(list.length){
+    var unmarked=list.filter(function(c){return !recordFor(c.id,t);}).length;
+    strip.style.display="flex";
+    strip.innerHTML=unmarked
+      ? "<b>还有 "+unmarked+" 节课没签到</b><span>上完记得点「✓ 已上课」，没上的点「请假」。</span>"
+      : "<b>今日课程已全部处理完</b><span>辛苦了，孙老师。</span>";
+  }else strip.style.display="none";
+  var box=document.getElementById("todayList");
+  if(!list.length){
+    box.innerHTML='<div class="card empty"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><p>今天没有排课，可以好好休息一下。</p>'+
+      '<button class="btn primary" data-act="add-course" data-date="'+t+'">＋ 排一节课</button></div>';
+    return;
+  }
+  box.innerHTML=list.map(function(c){return courseCard(c,t,true);}).join("");
+}
+
+function renderWeek(){
+  var monday=addDaysStr(mondayOf(todayStr()),weekOffset*7);
+  var sunday=addDaysStr(monday,6);
+  document.getElementById("weekRange").textContent=fmtMD(monday)+" — "+fmtMD(sunday)+(weekOffset===0?"（本周）":"");
+  var html="";
+  for(var i=0;i<7;i++){
+    var date=addDaysStr(monday,i), list=coursesOn(date), isToday=date===todayStr();
+    html+='<div class="day'+(isToday?" today":"")+'"><div class="day-head"><b>'+WEEK_NAMES[i]+
+      (isToday?" · 今天":"")+'</b><span>'+fmtMD(date)+'</span><div class="spacer"></div>'+
+      '<button class="btn small" data-act="add-course" data-date="'+date+'">＋ 加课</button></div>';
+    if(!list.length)html+='<div class="day-empty">没有课程</div>';
+    else html+=list.map(function(c){return courseCard(c,date,isToday);}).join("");
+    html+='</div>';
+  }
+  document.getElementById("weekGrid").innerHTML=html;
+  updateCalCounts();
+}
+
+function renderStudents(){
+  var q=(document.getElementById("studentSearch").value||"").trim();
+  var low=state.students.filter(function(s){return s.remaining<=3;}).length;
+  document.getElementById("studentHint").textContent="共 "+state.students.length+" 位"+
+    (low?" · "+low+" 位课时不足（≤3），记得提醒续课":"");
+  var list=state.students.filter(function(s){
+    return (studentFilter==="all"||s.type===studentFilter)&&
+      (!q||s.name.indexOf(q)>=0||s.note.indexOf(q)>=0||TYPES[s.type].name.indexOf(q)>=0);
+  });
+  var box=document.getElementById("studentGrid");
+  if(!list.length){
+    box.innerHTML='<div class="card empty" style="grid-column:1/-1"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.2 6-5.2s6 1.9 6 5.2"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.2c2 .7 3.2 2.3 3.2 4.8"/></svg></div>'+
+      '<p>'+(state.students.length?"没有找到符合的学生。":"还没有学生，先添加第一位吧。")+'</p>'+
+      '<button class="btn primary" data-act="add-student">＋ 添加学生</button></div>';
+    return;
+  }
+  box.innerHTML=list.map(function(s){
+    var pct=s.total>0?Math.max(0,Math.min(100,s.remaining/s.total*100)):0;
+    var isLow=s.remaining<=3;
+    return '<article class="student"><div class="top">'+
+      '<div class="avatar t-'+s.type+'">'+esc(Array.from(s.name)[0]||"")+'</div>'+
+      '<div><div class="name">'+esc(s.name)+'</div>'+
+      '<span class="tag t-'+s.type+'">'+TYPES[s.type].name+'</span></div></div>'+
+      (s.note?'<div class="note" style="margin-top:8px">'+esc(s.note)+'</div>':"")+
+      '<div class="remain'+(isLow?" low":"")+'"><b>'+trimNum(s.remaining)+'</b><span>'+
+      (s.remaining<0?"已欠课时，记得提醒续课":"剩余课时")+
+      (s.total?" / 共 "+trimNum(s.total)+" 课时":"")+
+      (isLow&&s.remaining>=0?" · 快用完了":"")+'</span></div>'+
+      '<div class="bar"><i class="'+(isLow?"low":"")+'" style="width:'+pct+'%"></i></div>'+
+      '<div class="actions">'+
+      '<button class="btn small primary" data-act="renew" data-id="'+esc(s.id)+'">续课 ＋</button>'+
+      '<button class="btn small" data-act="edit-student" data-id="'+esc(s.id)+'">编辑</button>'+
+      '<button class="btn small ghost" data-act="del-student" data-id="'+esc(s.id)+'">删除</button>'+
+      '</div></article>';
+  }).join("");
+}
+
+var lastRatesKey="";
+function renderSalary(){
+  var mk=salaryMonth;
+  var y=+mk.slice(0,4), m=+mk.slice(5,7);
+  var recs=monthRecords(mk);
+  var total=salaryOf(mk);
+  var doneRecs=recs.filter(function(r){return r.status==="done";});
+  var lessons=doneRecs.reduce(function(s,r){return s+r.lessons;},0);
+  document.getElementById("salaryMonthLabel").textContent=y+"年"+m+"月已记工资";
+  document.getElementById("salaryTotal").textContent=money(total);
+  // projected: recorded + future scheduled this month not yet recorded
+  var projected=total, t=todayStr();
+  var daysInMonth=new Date(y,m,0).getDate();
+  for(var d=1;d<=daysInMonth;d++){
+    var date=y+"-"+pad(m)+"-"+pad(d);
+    if(date<t)continue;
+    coursesOn(date).forEach(function(c){
+      if(!recordFor(c.id,date))projected+=state.rates[c.type]*c.lessons;
+    });
+  }
+  document.getElementById("salarySub").textContent=
+    "已上 "+doneRecs.length+" 节 · "+trimNum(lessons)+" 课时"+
+    (projected>total?" · 按当前排课预计全月 "+money(projected):"");
+
+  document.getElementById("salaryBreakdown").innerHTML=Object.keys(TYPES).map(function(k){
+    var rs=doneRecs.filter(function(r){return r.type===k;});
+    var amt=rs.reduce(function(s,r){return s+r.amount;},0);
+    var ls=rs.reduce(function(s,r){return s+r.lessons;},0);
+    var pct=total>0?Math.round(amt/total*100):0;
+    return '<div class="bd"><span class="tag t-'+k+'">'+TYPES[k].name+'</span>'+
+      '<b>'+money(amt)+'</b><span>'+rs.length+' 节 · '+trimNum(ls)+' 课时 · 当前每课时 '+money(state.rates[k])+
+      (total>0?' · 占 '+pct+'%':'')+'</span>'+
+      '<div class="bd-bar"><i class="t-'+k+'" style="width:'+pct+'%"></i></div></div>';
+  }).join("");
+
+  var ratesKey=JSON.stringify(state.rates);
+  if(ratesKey!==lastRatesKey){lastRatesKey=ratesKey;
+  document.getElementById("rateGrid").innerHTML=Object.keys(TYPES).map(function(k){
+    return '<div class="rate-item"><label><span class="tag t-'+k+'">'+TYPES[k].name+'</span></label>'+
+      '<div class="rate-input"><span>¥</span><input type="number" min="0" step="1" inputmode="decimal" '+
+      'id="rate-'+k+'" value="'+state.rates[k]+'" aria-label="'+TYPES[k].name+'每课时工资" /><span>/ 课时</span></div></div>';
+  }).join("");
+  }
+
+  var box=document.getElementById("recordList");
+  if(!recs.length){
+    box.innerHTML='<div class="card empty"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18"/></svg></div><p>这个月还没有记课记录。<br>上完课后在「今日」点「✓ 已上课」，工资会自动记到这里。</p></div>';
+    return;
+  }
+  box.innerHTML=recs.map(function(r){
+    var d=parseStr(r.date);
+    return '<div class="record"><div class="r-date"><b>'+d.getDate()+'日</b>'+WEEK_NAMES[weekdayOf(r.date)-1]+'</div>'+
+      '<div class="r-body"><div class="r-title">'+esc(r.title||TYPES[r.type].name)+
+      ' <span class="tag t-'+r.type+'">'+TYPES[r.type].name+'</span>'+
+      (r.status==="leave"?' <span class="tag status-leave">请假</span>':"")+'</div>'+
+      '<div class="r-meta">'+esc(r.studentName||"")+' · '+trimNum(r.lessons)+' 课时</div></div>'+
+      '<div class="r-amt">'+(r.status==="done"?money(r.amount):"¥0")+'</div>'+
+      '<button class="btn small ghost" data-act="del-record" data-id="'+esc(r.id)+'" aria-label="删除这条记录">删除</button></div>';
+  }).join("");
+}
+
+function renderAll(){renderHeader();renderToday();renderWeek();renderStudents();renderSalary();}
+
+/* ---------- course form ---------- */
+function openCourseForm(course,presetDate,isDraftNew){
+  var isEdit=!!course&&!isDraftNew;
+  var c=course||{title:"",type:"guzheng",studentId:"",className:"",date:presetDate||todayStr(),
+    start:"16:30",end:"17:30",room:"",lessons:1,repeat:true,note:""};
+  var selType=c.type;
+  var studentOptions='<option value="">不选学生（手动填班级/姓名）</option>'+
+    state.students.map(function(s){
+      return '<option value="'+esc(s.id)+'"'+(s.id===c.studentId?" selected":"")+'>'+
+        esc(s.name)+"（"+TYPES[s.type].name+"，剩 "+trimNum(s.remaining)+" 课时"+
+        (s.note?" · "+esc(s.note):"")+"）</option>";
+    }).join("");
+
+  openSheet(
+    '<h3>'+(isEdit?"编辑课程":"排一节课")+'</h3>'+
+    '<p class="sheet-sub">'+(isEdit&&c.repeat
+      ? "这是每周重复的固定课，改完每一周都会变。只改某一次：先把那一次记为请假，再单独排一节临时课。"
+      : "填好点保存，时间与已有课程撞了会提醒你。")+'</p>'+
+    '<div class="form-error" id="cfError"></div>'+
+    '<div class="field"><label>课程类型</label><div class="type-pick" id="typePick">'+
+      Object.keys(TYPES).map(function(k){
+        return '<button type="button" data-type="'+k+'" aria-pressed="'+(k===selType)+'" class="'+(k===selType?"sel-"+k:"")+'">'+
+          TYPES[k].name+'</button>';
+      }).join("")+'</div></div>'+
+    '<div class="field"><label for="fTitle">课程名称</label>'+
+      '<input id="fTitle" value="'+esc(c.title)+'" placeholder="例如：古筝一对一 / 古筝小班课" /></div>'+
+    '<div class="field"><label for="fStudent">学生 / 班级（选了会自动扣课时）</label>'+
+      '<select id="fStudent">'+studentOptions+'</select></div>'+
+    '<div class="field" id="classNameField"><label for="fClass">班级或姓名（没选学生时填）</label>'+
+      '<input id="fClass" value="'+esc(c.className)+'" placeholder="例如：周六小班 / 李小雨" /></div>'+
+    '<div class="field"><label for="fDate" id="fDateLabel">上课日期</label>'+
+      '<input id="fDate" type="date" min="2000-01-01" max="2100-12-31" value="'+c.date+'" /></div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label for="fStart">开始时间</label><input id="fStart" type="time" value="'+c.start+'" /></div>'+
+      '<div class="field"><label for="fEnd">结束时间</label><input id="fEnd" type="time" value="'+c.end+'" /></div>'+
+    '</div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label for="fRoom">教室</label><input id="fRoom" value="'+esc(c.room)+'" placeholder="例如：琴房1" /></div>'+
+      '<div class="field"><label for="fLessons">算几课时</label><input id="fLessons" type="number" min="0.5" step="0.5" inputmode="decimal" value="'+c.lessons+'" /></div>'+
+    '</div>'+
+    '<div class="field"><label class="switch-row"><input type="checkbox" id="fRepeat"'+(c.repeat?" checked":"")+' />'+
+      '<span class="txt"><b>每周重复</b><span>固定课打开这个，每周同一时间自动排好；临时加课就关掉。</span></span></label></div>'+
+    '<div class="field"><label for="fNote">备注（可不填）</label>'+
+      '<input id="fNote" value="'+esc(c.note)+'" placeholder="例如：带考级教材" /></div>'+
+    '<div class="sheet-actions"><button class="btn" id="cfCancel2">取消</button>'+
+    '<button class="btn primary" id="cfSave">'+(isEdit?"保存修改":"保存课程")+'</button></div>');
+
+  var pick=document.getElementById("typePick");
+  pick.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-type]");if(!b)return;
+    selType=b.getAttribute("data-type");
+    pick.querySelectorAll("button").forEach(function(x){
+      var on=x.getAttribute("data-type")===selType;x.className=on?"sel-"+selType:"";x.setAttribute("aria-pressed",on);});
+    var titleEl=document.getElementById("fTitle");
+    if(!titleEl.value)titleEl.placeholder="例如："+TYPES[selType].name+"课程";
+  });
+  function syncClassField(){
+    document.getElementById("classNameField").style.display=
+      document.getElementById("fStudent").value?"none":"block";
+  }
+  function syncDateLabel(){
+    document.getElementById("fDateLabel").textContent=
+      document.getElementById("fRepeat").checked
+        ? "开始日期（之后每周这一天上课）" : "上课日期";
+  }
+  document.getElementById("fRepeat").addEventListener("change",syncDateLabel);
+  syncDateLabel();
+  document.getElementById("fStudent").addEventListener("change",function(){
+    syncClassField();
+    var stu=studentById(this.value);
+    if(stu&&stu.type!==selType){
+      selType=stu.type;
+      pick.querySelectorAll("button").forEach(function(x){
+        var on=x.getAttribute("data-type")===selType;x.className=on?"sel-"+selType:"";x.setAttribute("aria-pressed",on);});
+    }
+  });
+  syncClassField();
+  document.getElementById("cfCancel2").onclick=closeSheet;
+
+  document.getElementById("cfSave").onclick=function(){
+    var err=document.getElementById("cfError");
+    function fail(msg){err.textContent=msg;err.classList.add("show");sheet.scrollTop=0;}
+    var date=document.getElementById("fDate").value;
+    var start=document.getElementById("fStart").value;
+    var end=document.getElementById("fEnd").value;
+    var lessons=num(document.getElementById("fLessons").value);
+    if(!date)return fail("请选择上课日期。");
+    if(!validDateStr(date))return fail("上课日期不对，请重新选择。");
+    if(!start||!end)return fail("请填写开始和结束时间。");
+    if(end<=start)return fail("结束时间要晚于开始时间，请检查一下。");
+    if(lessons<=0)return fail("课时数要大于 0，例如 1 或 1.5。");
+    if(lessons>12)return fail("一节课 "+trimNum(lessons)+" 课时好像填多了，请检查一下（最多 12 课时）。");
+    lessons=round2(lessons);
+    if(!document.getElementById("fStudent").value&&!document.getElementById("fClass").value.trim())
+      return fail("请选择学生，或者填写班级/姓名，不然上完课不知道扣谁的课时。");
+    var studentId=document.getElementById("fStudent").value;
+    var data={
+      id:isEdit?c.id:uid(),
+      title:document.getElementById("fTitle").value.trim()||TYPES[selType].name,
+      type:selType,studentId:studentId,
+      className:studentId?"":document.getElementById("fClass").value.trim(),
+      date:date,start:start,end:end,
+      room:document.getElementById("fRoom").value.trim(),
+      lessons:lessons,repeat:document.getElementById("fRepeat").checked,
+      note:document.getElementById("fNote").value.trim()
+    };
+    var conflicts=findConflicts(data);
+    function doSave(){
+      if(isEdit){
+        var i=state.courses.findIndex(function(x){return x.id===c.id;});
+        if(i>=0)state.courses[i]=data;
+      }else state.courses.push(data);
+      /* 保存后让排课页停在能看到这节课的那一周 */
+      var dispMonday=addDaysStr(mondayOf(todayStr()),weekOffset*7);
+      var dispSunday=addDaysStr(dispMonday,6);
+      if(date>dispSunday||(!data.repeat&&date<dispMonday)){
+        var diffMs=parseStr(mondayOf(date))-parseStr(mondayOf(todayStr()));
+        weekOffset=Math.round(diffMs/(7*86400000));
+      }
+      save();closeSheet();renderAll();
+      toast(isEdit?"课程已更新 ✓":"排课成功 ✓ "+fmtMD(date)+" "+start);
+    }
+    if(conflicts.length){
+      var names=conflicts.map(function(x){
+        return "「"+esc(x.title)+"」"+x.start+"–"+x.end+"（"+esc(courseDisplayName(x))+"）";
+      }).join("<br>");
+      confirmDialog("时间撞了",
+        "这个时间和已有课程重叠：<br>"+names+"<br><br>还要保存吗？","仍然保存").then(function(ok){
+          if(ok)doSave();else openCourseForm(data,null,!isEdit);
+        });
+    }else doSave();
+  };
+}
+
+function findConflicts(data){
+  return state.courses.filter(function(x){
+    if(x.id===data.id)return false;
+    if(!(data.start<x.end&&x.start<data.end))return false;
+    if(data.repeat&&x.repeat)return weekdayOf(data.date)===weekdayOf(x.date);
+    if(data.repeat)return appliesOn(data,x.date);
+    if(x.repeat)return appliesOn(x,data.date);
+    return data.date===x.date;
+  });
+}
+
+/* ---------- student form ---------- */
+function openStudentForm(student){
+  var isEdit=!!student;
+  var s=student||{name:"",type:"guzheng",remaining:12,total:12,note:""};
+  var selType=s.type;
+  openSheet(
+    '<h3>'+(isEdit?"编辑学生":"添加学生")+'</h3>'+
+    '<p class="sheet-sub">班级也可以当作一位「学生」来记课时，例如「古筝小班（4人）」。</p>'+
+    '<div class="form-error" id="sfError"></div>'+
+    '<div class="field"><label for="sName">姓名 / 班级名</label>'+
+      '<input id="sName" value="'+esc(s.name)+'" placeholder="例如：李小雨" /></div>'+
+    '<div class="field"><label>课程类型</label><div class="type-pick" id="sTypePick">'+
+      Object.keys(TYPES).map(function(k){
+        return '<button type="button" data-type="'+k+'" aria-pressed="'+(k===selType)+'" class="'+(k===selType?"sel-"+k:"")+'">'+
+          TYPES[k].name+'</button>';
+      }).join("")+'</div></div>'+
+    '<div class="field-row">'+
+      '<div class="field"><label for="sRemaining">剩余课时</label><input id="sRemaining" type="number" step="0.5" inputmode="decimal" value="'+s.remaining+'" /></div>'+
+      '<div class="field"><label for="sTotal">总课时（买了多少）</label><input id="sTotal" type="number" min="0" step="0.5" inputmode="decimal" value="'+s.total+'" /></div>'+
+    '</div>'+
+    '<div class="field"><label for="sNote">备注（可不填）</label>'+
+      '<input id="sNote" value="'+esc(s.note)+'" placeholder="例如：考级备考 / 家长电话" /></div>'+
+    '<div class="sheet-actions"><button class="btn" id="sfCancel">取消</button>'+
+    '<button class="btn primary" id="sfSave">'+(isEdit?"保存修改":"添加学生")+'</button></div>');
+
+  var pick=document.getElementById("sTypePick");
+  pick.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-type]");if(!b)return;
+    selType=b.getAttribute("data-type");
+    pick.querySelectorAll("button").forEach(function(x){
+      var on=x.getAttribute("data-type")===selType;x.className=on?"sel-"+selType:"";x.setAttribute("aria-pressed",on);});
+  });
+  document.getElementById("sfCancel").onclick=closeSheet;
+  document.getElementById("sfSave").onclick=function(){
+    var name=document.getElementById("sName").value.trim();
+    if(!name){
+      var err=document.getElementById("sfError");
+      err.textContent="请填写姓名或班级名。";err.classList.add("show");return;
+    }
+    var remRaw=document.getElementById("sRemaining").value.trim();
+    var totRaw=document.getElementById("sTotal").value.trim();
+    var remaining=parseFloat(remRaw), total=parseFloat(totRaw);
+    if(remRaw===""||totRaw===""||!isFinite(remaining)||!isFinite(total)||total<0||
+       remaining<-10000||remaining>100000||total>100000){
+      var err2=document.getElementById("sfError");
+      err2.textContent="总课时要填 0 或更大的数字，剩余课时可以是负数（表示欠课时）。";err2.classList.add("show");return;
+    }
+    remaining=round2(remaining);total=round2(total);
+    if(total<remaining)total=remaining;
+    var data={id:isEdit?s.id:uid(),name:name,type:selType,remaining:remaining,total:total,
+      note:document.getElementById("sNote").value.trim()};
+    if(isEdit){
+      var i=state.students.findIndex(function(x){return x.id===s.id;});
+      if(i>=0)state.students[i]=data;
+    }else state.students.push(data);
+    /* 保存后回到「全部」并清掉搜索，免得新学生被筛选藏起来以为没存上 */
+    studentFilter="all";
+    document.getElementById("studentSearch").value="";
+    document.querySelectorAll("#studentChips .chip").forEach(function(x){
+      var on=x.getAttribute("data-filter")==="all";
+      x.classList.toggle("active",on);x.setAttribute("aria-pressed",on);
+    });
+    save();closeSheet();renderAll();
+    toast(isEdit?"学生信息已更新 ✓":"已添加 "+name+" ✓");
+  };
+}
+
+/* ---------- mark / undo ---------- */
+var lastMarkKey="",lastMarkAt=0;
+function markCourse(courseId,date,status){
+  var c=null;
+  state.courses.forEach(function(x){if(x.id===courseId)c=x;});
+  if(!c||recordFor(courseId,date))return;
+  var stu=c.studentId?studentById(c.studentId):null;
+  function doMark(){
+    var amount=status==="done"?round2(state.rates[c.type]*c.lessons):0;
+    if(status==="done"&&stu)stu.remaining=round2(stu.remaining-c.lessons);
+    state.records.push({id:uid(),courseId:c.id,date:date,title:c.title,type:c.type,
+      studentId:c.studentId,studentName:courseDisplayName(c),lessons:c.lessons,amount:amount,status:status});
+    lastMarkKey=c.id+"|"+date;lastMarkAt=Date.now();
+    save();renderAll();
+    if(status==="done"){
+      toast("已记课 ✓ 工资 +"+money(amount)+(stu?" · "+stu.name+" 还剩 "+trimNum(stu.remaining)+" 课时":""));
+    }else toast("已记为请假，不扣课时、不计工资");
+  }
+  function checkInsufficient(){
+    if(status==="done"&&stu&&stu.remaining<c.lessons){
+      confirmDialog("课时不足",
+        esc(stu.name)+" 只剩 "+trimNum(stu.remaining)+" 课时，这节课要扣 "+trimNum(c.lessons)+
+        " 课时。<br>仍然记录吗？（扣完会变成负数，提醒续课）","仍然记录").then(function(ok){
+          if(ok)doMark();
+        });
+    }else doMark();
+  }
+  if(status==="done"&&date>todayStr()){
+    /* 未来的课提前记会马上扣课时、记工资，多半是误点，先确认 */
+    confirmDialog("这节课还没上",
+      "这是 "+fmtMD(date)+" "+WEEK_NAMES[weekdayOf(date)-1]+" "+c.start+" 的课，还没到上课时间。"+
+      "<br>提前记课会马上扣课时、记工资。确定已经上完了吗？","已经上完，记录").then(function(ok){
+        if(ok)checkInsufficient();
+      });
+  }else checkInsufficient();
+}
+
+function undoRecord(rec){
+  var i=state.records.findIndex(function(r){return r.id===rec.id;});
+  if(i<0)return;
+  state.records.splice(i,1);
+  var refunded=false;
+  if(rec.status==="done"&&rec.studentId){
+    var stu=studentById(rec.studentId);
+    if(stu){stu.remaining=round2(stu.remaining+rec.lessons);refunded=true;}
+  }
+  save();renderAll();
+  toast(refunded?"记录已撤销，课时已退回":"记录已撤销");
+}
+
+/* ---------- global click actions ---------- */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");
+  if(!b)return;
+  /* 弹窗刚关闭的瞬间，第二次连点可能落到弹窗下面的按钮上，先拦一下 */
+  if(Date.now()-lastSheetCloseAt<350)return;
+  var act=b.getAttribute("data-act"), id=b.getAttribute("data-id"), date=b.getAttribute("data-date");
+  if(act==="add-course")openCourseForm(null,date);
+  else if(act==="add-student")openStudentForm(null);
+  else if(act==="done")markCourse(id,date,"done");
+  else if(act==="leave")markCourse(id,date,"leave");
+  else if(act==="undo"){
+    /* 刚点完「已上课」按钮就变成「撤销记录」，连点第二下不能把刚记的撤销掉 */
+    if(id+"|"+date===lastMarkKey&&Date.now()-lastMarkAt<1000){
+      toast("刚记好 ✓ 如需撤销，稍等一下再点「撤销记录」");return;
+    }
+    var r=recordFor(id,date);if(r)undoRecord(r);
+  }
+  else if(act==="edit-course"){
+    var c=null;state.courses.forEach(function(x){if(x.id===id)c=x;});
+    if(c)openCourseForm(c);
+  }
+  else if(act==="del-course"){
+    var cc=null;state.courses.forEach(function(x){if(x.id===id)cc=x;});
+    if(!cc)return;
+    confirmDialog("删除这门课？",
+      "「"+esc(cc.title)+"」"+(cc.repeat
+        ? "（每周"+WEEK_NAMES[weekdayOf(cc.date)-1]+" "+cc.start+"，每一周的这节课都会删掉）"
+        : "（"+fmtMD(cc.date)+" "+cc.start+"）")+
+      " 将被删除。<br>已经记下的工资记录会保留，学生已扣的课时不会退回。","删除",true).then(function(ok){
+        if(!ok)return;
+        state.courses=state.courses.filter(function(x){return x.id!==id;});
+        save();renderAll();toast("课程已删除");
+      });
+  }
+  else if(act==="edit-student"){var s=studentById(id);if(s)openStudentForm(s);}
+  else if(act==="del-student"){
+    var ss=studentById(id);if(!ss)return;
+    confirmDialog("删除学生？","「"+esc(ss.name)+"」将被删除，剩余课时记录一并删掉；他/她的课程会保留，名字改为手动填写，已记的工资记录也保留。","删除",true)
+      .then(function(ok){
+        if(!ok)return;
+        state.courses.forEach(function(x){
+          if(x.studentId===id){x.className=ss.name;x.studentId="";}
+        });
+        state.students=state.students.filter(function(x){return x.id!==id;});
+        save();renderAll();toast("学生已删除");
+      });
+  }
+  else if(act==="renew"){
+    var st=studentById(id);if(!st)return;
+    openSheet('<h3>给 '+esc(st.name)+' 续课</h3><p class="sheet-sub">当前剩余 '+trimNum(st.remaining)+' 课时。</p>'+
+      '<div class="field"><label for="renewNum">续多少课时</label>'+
+      '<input id="renewNum" type="number" min="1" step="1" inputmode="numeric" value="12" /></div>'+
+      '<div class="sheet-actions"><button class="btn" id="rnCancel">取消</button>'+
+      '<button class="btn primary" id="rnOk">确认续课</button></div>');
+    document.getElementById("rnCancel").onclick=closeSheet;
+    document.getElementById("rnOk").onclick=function(){
+      var n=num(document.getElementById("renewNum").value);
+      if(n<=0){toast("请输入大于 0 的课时数");return;}
+      if(n>10000){toast("续课课时好像填多了，请检查一下");return;}
+      n=round2(n);
+      st.remaining=round2(st.remaining+n);
+      st.total=round2(st.total+n);
+      save();closeSheet();renderAll();
+      toast(st.name+" 已续 "+trimNum(n)+" 课时，现在剩 "+trimNum(st.remaining)+" 课时 ✓");
+    };
+  }
+  else if(act==="del-record"){
+    var rec=null;state.records.forEach(function(r){if(r.id===id)rec=r;});
+    if(!rec)return;
+    var refundStu=rec.status==="done"&&rec.studentId?studentById(rec.studentId):null;
+    confirmDialog("删除这条记录？",
+      fmtMD(rec.date)+"「"+esc(rec.title)+"」"+(rec.status==="done"
+        ? "，工资 "+money(rec.amount)+" 会一并减掉"+(refundStu?"，"+esc(refundStu.name)+" 的课时退回。":"。")
+        : "。"),
+      "删除",true).then(function(ok){if(ok)undoRecord(rec);});
+  }
+});
+
+/* ---------- tabs ---------- */
+var tabBtns=document.querySelectorAll("nav.tabs button");
+tabBtns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+    tabBtns.forEach(function(x){
+      x.classList.toggle("active",x===btn);
+      if(x===btn)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("section.page").forEach(function(p){
+      p.classList.toggle("active",p.id==="page-"+btn.getAttribute("data-tab"));
+    });
+    var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"});
+  });
+});
+function goTab(name){
+  tabBtns.forEach(function(x){if(x.getAttribute("data-tab")===name)x.click();});
+}
+
+/* ---------- toolbar wiring ---------- */
+document.getElementById("addCourseToday").onclick=function(){openCourseForm(null,todayStr());};
+document.getElementById("addCourseWeek").onclick=function(){
+  openCourseForm(null,weekOffset===0?todayStr():addDaysStr(mondayOf(todayStr()),weekOffset*7));
+};
+document.getElementById("addStudentBtn").onclick=function(){openStudentForm(null);};
+document.getElementById("weekPrev").onclick=function(){if(weekOffset>-260)weekOffset--;renderWeek();};
+document.getElementById("weekNext").onclick=function(){if(weekOffset<260)weekOffset++;renderWeek();};
+document.getElementById("weekNow").onclick=function(){weekOffset=0;renderWeek();};
+
+function shiftMonth(delta){
+  var y=+salaryMonth.slice(0,4),m=+salaryMonth.slice(5,7)+delta;
+  if(m<1){m=12;y--;} if(m>12){m=1;y++;}
+  if(y<2000||y>2100)return;
+  salaryMonth=y+"-"+pad(m);renderSalary();
+}
+document.getElementById("monthPrev").onclick=function(){shiftMonth(-1);};
+document.getElementById("monthNext").onclick=function(){shiftMonth(1);};
+document.getElementById("monthNow").onclick=function(){salaryMonth=monthKey(todayStr());renderSalary();};
+
+document.getElementById("studentSearch").addEventListener("input",renderStudents);
+document.getElementById("studentChips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-filter]");if(!b)return;
+  studentFilter=b.getAttribute("data-filter");
+  this.querySelectorAll(".chip").forEach(function(x){
+    x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b);
+  });
+  renderStudents();
+});
+
+document.getElementById("saveRatesBtn").onclick=function(){
+  var next={},bad=null;
+  Object.keys(TYPES).forEach(function(k){
+    var raw=document.getElementById("rate-"+k).value.trim();
+    var v=parseFloat(raw);
+    if(raw===""||!isFinite(v)||v<0||v>100000)bad=TYPES[k].name;
+    else next[k]=round2(v);
+  });
+  if(bad){toast(bad+"的课时费没填对，请输入 0 或更大的金额");return;}
+  state.rates=next;
+  save();renderAll();toast("课时费已保存 ✓");
+};
+
+function salaryText(){
+  var mk=salaryMonth, recs=monthRecords(mk).slice().reverse();
+  var lines=["孙老师工资明细 · "+mk.slice(0,4)+"年"+(+mk.slice(5,7))+"月",""];
+  recs.forEach(function(r){
+    lines.push(fmtMD(r.date)+" "+WEEK_NAMES[weekdayOf(r.date)-1]+"  "+r.title+"（"+TYPES[r.type].name+"）"+
+      (r.studentName?" · "+r.studentName:"")+" · "+trimNum(r.lessons)+"课时 · "+
+      (r.status==="done"?money(r.amount):"请假 ¥0"));
+  });
+  lines.push("","合计："+money(salaryOf(mk)));
+  return lines.join("\n");
+}
+function copyText(text,okMsg,failMsg){
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.readOnly=true;
+    ta.style.position="fixed";ta.style.opacity="0";ta.style.fontSize="16px";
+    document.body.appendChild(ta);ta.select();
+    try{ta.setSelectionRange(0,text.length);}catch(e){}
+    var ok=false;
+    try{ok=document.execCommand("copy");}catch(e){}
+    toast(ok?okMsg:failMsg);
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(okMsg);},fallback);
+  }else fallback();
+}
+document.getElementById("copySalaryBtn").onclick=function(){
+  copyText(salaryText(),"明细已复制，可以粘贴到微信 ✓","复制失败，请用「下载明细」");
+};
+document.getElementById("downloadSalaryBtn").onclick=function(){
+  download("孙老师工资明细-"+salaryMonth+".txt",salaryText(),"text/plain;charset=utf-8");
+  toast("明细已下载 ✓");
+};
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+}
+
+/* ---------- calendar (.ics) export ---------- */
+function icsEscape(s){
+  return String(s==null?"":s).replace(/\\/g,"\\\\").replace(/;/g,"\\;")
+    .replace(/,/g,"\\,").replace(/\r\n|\r|\n/g,"\\n");
+}
+function icsFold(line){
+  // RFC 5545: fold lines at 75 octets without splitting a character
+  var out=[],cur="",curBytes=0;
+  for(var i=0;i<line.length;i++){
+    var ch=line[i];
+    if(ch>="\uD800"&&ch<="\uDBFF"&&i+1<line.length)ch+=line[++i];
+    var b;
+    try{b=unescape(encodeURIComponent(ch)).length;}catch(e){b=3;}
+    if(curBytes+b>75){out.push(cur);cur=" "+ch;curBytes=1+b;}
+    else{cur+=ch;curBytes+=b;}
+  }
+  out.push(cur);
+  return out.join("\r\n");
+}
+function icsDateTime(date,time){return date.replace(/-/g,"")+"T"+time.replace(":","")+"00";}
+function calTitle(c){
+  var name=courseDisplayName(c);
+  var t=(c.title||"").trim();
+  var title="【"+TYPES[c.type].name+"】"+name;
+  if(t&&t!==TYPES[c.type].name)title+=" · "+t;
+  return title;
+}
+function calDescription(c){
+  var lines=["学生/班级："+courseDisplayName(c),
+    "课程类型："+TYPES[c.type].name+"（"+trimNum(c.lessons)+" 课时）"];
+  var stu=c.studentId?studentById(c.studentId):null;
+  if(stu)lines.push(stu.remaining<0
+    ? "已欠课时："+trimNum(-stu.remaining)+" 课时（导出时），记得提醒续课"
+    : "剩余课时："+trimNum(stu.remaining)+" 课时（导出时）"+
+      (stu.remaining<=3?"，快用完了，记得提醒续课":""));
+  if(c.room)lines.push("教室："+c.room);
+  if(c.note)lines.push("备注："+c.note);
+  lines.push("—— 孙老师的工作台导出，改课后请重新导出");
+  return lines.join("\n");
+}
+function firstOccurrence(c,from){
+  if(!c.repeat)return c.date;
+  var diff=(weekdayOf(c.date)-weekdayOf(from)+7)%7;
+  var d=addDaysStr(from,diff);
+  if(d<c.date){
+    /* 用算术跳到开始日期之后，避免开始日期很远时逐周循环卡住页面 */
+    var a=parseStr(d),b=parseStr(c.date);
+    var days=Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-
+      Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);
+    d=addDaysStr(d,Math.ceil(days/7)*7);
+  }
+  return d;
+}
+// Build the list of calendar events for a range: "7" / "28" expand to
+// concrete dates; "all" keeps weekly courses as one repeating series.
+// Occurrences already marked 请假/已上课, and today's finished classes,
+// are left out.
+function calPlan(range){
+  var t=todayStr(),now=new Date();
+  var nowHM=pad(now.getHours())+":"+pad(now.getMinutes());
+  function finishedToday(c,date){return date===t&&c.end<=nowHM;}
+  var events=[];
+  if(range==="all"){
+    state.courses.forEach(function(c){
+      if(c.repeat){
+        var first=firstOccurrence(c,t);
+        // start the series at the first occurrence that will actually
+        // happen (not finished today, not marked 请假/已上课)
+        while(finishedToday(c,first)||recordFor(c.id,first))
+          first=addDaysStr(first,7);
+        var seen={},exdates=[];
+        state.records.forEach(function(r){
+          if(r.courseId===c.id&&r.date>=first&&!seen[r.date]){
+            seen[r.date]=1;exdates.push(r.date);
+          }
+        });
+        exdates.sort();
+        events.push({course:c,date:first,rrule:true,exdates:exdates});
+      }else{
+        if(c.date<t||finishedToday(c,c.date)||recordFor(c.id,c.date))return;
+        events.push({course:c,date:c.date,rrule:false,exdates:[]});
+      }
+    });
+  }else{
+    var days=parseInt(range,10);
+    for(var i=0;i<days;i++){
+      var date=addDaysStr(t,i);
+      coursesOn(date).forEach(function(c){
+        if(finishedToday(c,date)||recordFor(c.id,date))return;
+        events.push({course:c,date:date,rrule:false,exdates:[]});
+      });
+    }
+  }
+  events.sort(function(a,b){
+    if(a.date!==b.date)return a.date<b.date?-1:1;
+    return a.course.start<b.course.start?-1:1;
+  });
+  return events;
+}
+function buildICS(events,reminderMin){
+  var stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  var byday=["MO","TU","WE","TH","FR","SA","SU"];
+  var lines=["BEGIN:VCALENDAR","VERSION:2.0",
+    "PRODID:-//Sun Teacher Workbench//Course Calendar//CN",
+    "CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "X-WR-CALNAME:孙老师的课程","X-WR-TIMEZONE:Asia/Shanghai",
+    "BEGIN:VTIMEZONE","TZID:Asia/Shanghai","X-LIC-LOCATION:Asia/Shanghai",
+    "BEGIN:STANDARD","TZOFFSETFROM:+0800","TZOFFSETTO:+0800","TZNAME:CST",
+    "DTSTART:19700101T000000","END:STANDARD","END:VTIMEZONE"];
+  events.forEach(function(ev){
+    var c=ev.course;
+    /* UID 带上原始 id 的哈希，避免清洗后不同课程撞成同一个 UID */
+    var hash=0,idStr=String(c.id);
+    for(var hi=0;hi<idStr.length;hi++)hash=((hash<<5)-hash+idStr.charCodeAt(hi))|0;
+    var uidBase=idStr.replace(/[^A-Za-z0-9._-]/g,"-")+"-"+(hash>>>0).toString(36);
+    lines.push("BEGIN:VEVENT");
+    lines.push("UID:"+uidBase+(ev.rrule?"-weekly":"-"+ev.date.replace(/-/g,""))+
+      "@sun-teacher-workbench");
+    lines.push("DTSTAMP:"+stamp);
+    lines.push("DTSTART;TZID=Asia/Shanghai:"+icsDateTime(ev.date,c.start));
+    lines.push("DTEND;TZID=Asia/Shanghai:"+icsDateTime(ev.date,c.end));
+    if(ev.rrule)lines.push("RRULE:FREQ=WEEKLY;BYDAY="+byday[weekdayOf(c.date)-1]);
+    ev.exdates.forEach(function(d){
+      lines.push("EXDATE;TZID=Asia/Shanghai:"+icsDateTime(d,c.start));
+    });
+    lines.push("SUMMARY:"+icsEscape(calTitle(c)));
+    if(c.room)lines.push("LOCATION:"+icsEscape(c.room));
+    lines.push("DESCRIPTION:"+icsEscape(calDescription(c)));
+    lines.push("STATUS:CONFIRMED");
+    if(reminderMin>0){
+      lines.push("BEGIN:VALARM","ACTION:DISPLAY",
+        "DESCRIPTION:"+icsEscape("上课提醒："+calTitle(c))+
+          (c.room?icsEscape("（"+c.room+"）"):""),
+        "TRIGGER:-PT"+reminderMin+"M","END:VALARM");
+    }
+    lines.push("END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  return lines.map(icsFold).join("\r\n")+"\r\n";
+}
+function updateCalCounts(){
+  var n7=calPlan("7").length,n28=calPlan("28").length,nAll=calPlan("all").length;
+  document.getElementById("calCount7").textContent=n7?"共 "+n7+" 节":"暂无课程";
+  document.getElementById("calCount28").textContent=n28?"共 "+n28+" 节 · 推荐":"暂无课程";
+  document.getElementById("calCountAll").textContent=nAll?"固定课长期重复 · 共 "+nAll+" 门":"暂无课程";
+}
+function exportCalendar(range){
+  var events=calPlan(range);
+  if(!events.length){
+    toast("这段时间还没有排课，先排一节课再导出日历");
+    return;
+  }
+  function doExport(){
+    var reminderMin=parseInt(document.getElementById("calReminder").value,10)||0;
+    var label=range==="7"?"未来一周":range==="28"?"未来四周":"全部课程";
+    download("孙老师课程-"+label+"-"+todayStr()+".ics",
+      buildICS(events,reminderMin),"text/calendar;charset=utf-8");
+    toast("日历文件已生成 ✓ 在苹果手机上点开它，选「添加全部」",5200);
+  }
+  var inWeChat=/MicroMessenger/i.test(navigator.userAgent||"");
+  if(state.demo||inWeChat){
+    var msgs=[];
+    if(state.demo)msgs.push("现在是演示数据，导出的会是演示课程，不是你的真实排课。只是想试试导入效果可以继续，正式使用请先清空演示数据。");
+    if(inWeChat)msgs.push("你正在微信里打开，微信里下载日历文件可能打不开。点右上角「…」选「在 Safari 中打开」再导出更稳；注意微信和 Safari 里的数据不互通。");
+    confirmDialog(state.demo?"现在是演示数据":"在微信里导出",
+      msgs.join("<br><br>"),"仍然导出").then(function(ok){if(ok)doExport();});
+  }else doExport();
+}
+document.querySelectorAll("[data-cal-range]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    exportCalendar(btn.getAttribute("data-cal-range"));
+  });
+});
+document.getElementById("goCalBtn").onclick=function(){goTab("week");};
+
+/* ---------- data management ---------- */
+function clearDemo(){
+  if(!state.demo){toast("当前不是演示数据，不用清空");return;}
+  confirmDialog("清空演示数据？",
+    "演示的学生、课程和工资记录会被删掉，课时费保留。演示期间你新添加的学生、课程和记录也会一起删掉。"+
+    "<br>清空后这个按钮会永久消失，不会再出现。之后就可以录入自己的学生和课程了。",
+    "清空，开始使用").then(function(ok){
+      if(!ok)return;
+      /* 先写永久标记：之后刷新、导入旧备份，清空按钮都不会回来 */
+      setDemoCleared(true);
+      state={rates:state.rates,students:[],courses:[],records:[],demo:false};
+      save();renderAll();goTab("students");
+      toast("演示数据已清空，先添加学生吧");
+    });
+}
+document.getElementById("clearDemoBtn").onclick=clearDemo;
+document.getElementById("clearDemoBtn2").onclick=clearDemo;
+
+document.getElementById("restoreDemoBtn").onclick=function(){
+  confirmDialog("恢复演示数据？","当前数据会被演示数据覆盖，建议先导出备份。恢复后「清空演示」按钮会重新出现。","恢复演示").then(function(ok){
+    if(!ok)return;
+    /* 只有主动恢复演示，才解除「已清空演示」的永久标记 */
+    setDemoCleared(false);
+    state=seedDemo();save();renderAll();goTab("today");toast("演示数据已恢复");
+  });
+};
+document.getElementById("wipeBtn").onclick=function(){
+  confirmDialog("清空全部数据？","学生、课程、工资记录全部删除，不能恢复。建议先导出备份。","全部清空",true)
+    .then(function(ok){
+      if(!ok)return;
+      setDemoCleared(true);
+      state={rates:state.rates,students:[],courses:[],records:[],demo:false};
+      save();renderAll();goTab("today");toast("全部数据已清空");
+    });
+};
+document.getElementById("exportBtn").onclick=function(){
+  download("孙老师工作台备份-"+todayStr()+".json",JSON.stringify(state,null,2),"application/json");
+  toast("备份已导出，请保存好这个文件 ✓");
+};
+document.getElementById("copyBackupBtn").onclick=function(){
+  copyText(JSON.stringify(state),
+    "备份文本已复制 ✓ 请粘贴保存到备忘录或微信收藏",
+    "复制失败，请用「导出备份」下载文件");
+};
+function handleImportText(text){
+  var parsed;
+  try{parsed=JSON.parse(text);}catch(e){return false;}
+  var s=sanitizeState(parsed);
+  if(!s)return false;
+  var dropped=(parsed.students.length-s.students.length)+
+    (parsed.courses.length-s.courses.length)+(parsed.records.length-s.records.length);
+  var wasDemoBackup=s.demo;
+  /* 清空过演示后，导入备份不得把演示标记和清空按钮带回来 */
+  if(demoCleared())s.demo=false;
+  confirmDialog("导入备份？","备份里有 "+s.students.length+" 位学生、"+s.courses.length+
+    " 门课、"+s.records.length+" 条记录，会覆盖当前数据。"+
+    (dropped>0?"<br>（其中 "+dropped+" 条损坏的数据会被跳过）":"")+
+    (wasDemoBackup&&demoCleared()
+      ? "<br>注意：这份是演示数据的备份，导入后演示学生和课程会回来，但「清空演示」按钮不会再出现；想删掉它们请在设置里「全部清空」。"
+      : ""),"确认导入").then(function(ok){
+      if(!ok)return;
+      state=s;
+      if(!state.demo)setDemoCleared(true);
+      save();renderAll();goTab("today");toast("备份导入成功 ✓");
+    });
+  return true;
+}
+var importFile=document.getElementById("importFile");
+document.getElementById("importBtn").onclick=function(){importFile.click();};
+importFile.addEventListener("change",function(){
+  var f=importFile.files[0];if(!f)return;
+  if(f.size>10*1024*1024){
+    toast("这个文件太大了，不像是工作台的备份");
+    importFile.value="";return;
+  }
+  var reader=new FileReader();
+  reader.onload=function(){
+    if(!handleImportText(reader.result))
+      toast("这个文件不是工作台的备份，导入失败");
+    importFile.value="";
+  };
+  reader.onerror=function(){toast("文件读取失败，请重新选择备份文件");importFile.value="";};
+  reader.readAsText(f);
+});
+document.getElementById("pasteImportBtn").onclick=function(){
+  openSheet('<h3>粘贴导入备份</h3>'+
+    '<p class="sheet-sub">把之前「复制备份」的文本粘贴到下面，导入会覆盖当前数据。</p>'+
+    '<div class="form-error" id="piError"></div>'+
+    '<div class="field"><label for="piText">备份文本</label>'+
+    '<textarea id="piText" rows="6" placeholder="长按这里粘贴备份文本"></textarea></div>'+
+    '<div class="sheet-actions"><button class="btn" id="piCancel">取消</button>'+
+    '<button class="btn primary" id="piOk">导入</button></div>');
+  document.getElementById("piCancel").onclick=closeSheet;
+  document.getElementById("piOk").onclick=function(){
+    var text=document.getElementById("piText").value.trim();
+    if(!text||text.length>10*1024*1024||!handleImportText(text)){
+      var err=document.getElementById("piError");
+      err.textContent="这段文本不是工作台的备份，请检查是不是复制完整了。";
+      err.classList.add("show");
+    }
+  };
+};
+
+/* ---------- dashboard quick entries ---------- */
+document.querySelectorAll("[data-quick]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var q=btn.getAttribute("data-quick");
+    if(q==="add-course")openCourseForm(null,todayStr());
+    else if(q==="add-student")openStudentForm(null);
+    else if(q==="week")goTab("week");
+    else if(q==="students")goTab("students");
+    else if(q==="salary")goTab("salary");
+    else if(q==="calendar"){
+      goTab("week");
+      setTimeout(function(){
+        var card=document.getElementById("calCard");
+        var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if(card)card.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
+      },60);
+    }
+    else if(q==="signin"){
+      var head=document.getElementById("signinHead");
+      var reduceMotion2=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(head)head.scrollIntoView({behavior:reduceMotion2?"auto":"smooth",block:"start"});
+    }
+  });
+});
+
+renderAll();
+if(saveFailed)toast("这台手机暂时存不下数据，请到「设置」导出备份，并换 Safari 打开试试",5200);
+else if(corruptRecovered)toast("原来的数据有一部分读不出来，已先备份在手机里，请检查学生和课程是否完整",5200);
+var lastSeenDate=todayStr();
+function refreshTimeSensitive(){
+  var nowDate=todayStr();
+  if(nowDate!==lastSeenDate){
+    /* 跨夜/跨月：工资页如果停在上个月，自动跟到新月份 */
+    if(monthKey(lastSeenDate)===salaryMonth)salaryMonth=monthKey(nowDate);
+    lastSeenDate=nowDate;renderAll();
+  }else if(!overlay.classList.contains("open")){
+    /* 页面开着时每分钟刷新「下一节/进行中」和日历计数，不打断弹窗操作 */
+    renderHeader();
+    var todayPage=document.getElementById("page-today");
+    if(todayPage&&todayPage.classList.contains("active"))renderToday();
+    updateCalCounts();
+  }
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible")refreshTimeSensitive();
+});
+window.addEventListener("focus",refreshTimeSensitive);
+setInterval(refreshTimeSensitive,60000);
+})();
+</script>
+</body>
+</html>
